@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>IDPhoto Studio Pro 2.2 · 全离线证件照精修工作台</title>
+<title>IDPhoto Studio Pro 1.0 · 全离线证件照精修工作台</title>
 <meta name="description" content="证件照精修、老照修复、高清排版打印、发丝级抠图四合一的本地离线桌面软件。Windows 一键安装，不上传任何照片。" />
 <style>
   :root{
@@ -75,11 +75,11 @@
   <div class="wrap">
     <div class="logo">ID</div>
     <div class="brand">IDPhoto Studio Pro</div>
-    <span class="ver">v2.2</span>
+    <span class="ver">v1.0</span>
     <nav>
       <a href="#features">功能</a>
       <a href="#engines">调色引擎</a>
-      <a href="#fix">v2.2 修复</a>
+      <a href="#fix">启动可靠性</a>
       <a href="#faq">常见问题</a>
       <a href="#download">下载</a>
     </nav>
@@ -92,13 +92,20 @@
     <p class="lead" style="font-size:17px;color:#33507a;margin-bottom:10px">这套软件是给开影楼的老妈做的 —— 她每天修证件照、排相纸、抠图换底，一坐一整天，太累。<br/>现在她店里一键出片，批量也能跑。</p>
     <p class="lead">证件照调色摆正换底、老照片修复、6 寸相纸自动排版打印、发丝级抠图——四合一本地桌面软件。全程离线，照片不出本机，装完双击即用，不需要 Python、不登录、不订阅。</p>
     <div class="cta" id="download">
-      <a class="btn" href="https://github.com/hejingzhouai/idphoto-studio-pro/releases/latest">
+      <a class="btn" href="https://github.com/keunlo/idphoto-studio-pro/releases/latest">
         下载 Windows 版
-        <small>Windows 10/11 64 位 · 安装包约 1.2 GB</small>
+        <small>Windows 10/11 64 位 · 约 1.19 GB</small>
       </a>
-      <a class="btn ghost" href="#features">先看功能</a>
+      <a class="btn ghost" href="https://github.com/keunlo/idphoto-studio-pro/releases/latest">
+        下载 macOS 版
+        <small>Apple Silicon · 约 1.2 GB</small>
+      </a>
+      <a class="btn ghost" href="https://github.com/keunlo/idphoto-studio-pro/releases/latest">
+        下载 Linux 版
+        <small>Docker / 服务端 · 约 1.1 GB</small>
+      </a>
     </div>
-    <div class="meta">v2.2.0 · 内置 4 个 AI 模型与全部运行时 · 无管理员权限要求 · 无任何联网上报</div>
+    <div class="meta">v1.0.0 · Windows / macOS / Linux 三平台同号 · 内置 4 个 AI 模型与全部运行时 · 无联网上报</div>
     <div class="hero-shot"><img src="截图/02b-证件照精修-左右并排.png" alt="IDPhoto Studio Pro 工作台界面" /></div>
   </div>
 </div>
@@ -196,10 +203,10 @@
 
 <section id="fix" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
   <div class="wrap">
-    <h2>v2.2 修了什么</h2>
-    <p class="sub">v2.1 在部分 Windows 11 机器上双击必失败，弹「本地引擎在 15 秒内未响应」。根因不是模型，而是该机 127.0.0.1 环回异常，Python 的 asyncio 造自管道时永久卡死。</p>
+    <h2>启动可靠性设计</h2>
+    <p class="sub">少数 Windows 11 机器上，软件可能双击没反应并写「本地引擎在 15 秒内未响应」。根因不是模型，而是该机 127.0.0.1 环回异常，Python 的 asyncio 造自管道时永久卡死。v1.0 为此做了一整套兜底。</p>
     <table>
-      <tr><th style="width:200px">问题</th><th>v2.2 的处理</th></tr>
+      <tr><th style="width:200px">场景</th><th>v1.0 的做法</th></tr>
       <tr><td>只绑 127.0.0.1，环回坏了起不来</td><td>三段兜底：127.0.0.1(15s) → 重试一次(10s) → 改绑 0.0.0.0(25s)，探测始终走 127.0.0.1，实测 0.9 秒起来</td></tr>
       <tr><td>卡死在 socketpair 的 accept</td><td>给 socketpair 套 3 秒硬超时，超时立刻失败，不再无声卡死</td></tr>
       <tr><td>同进程重试无效</td><td>自检不过自动换新进程重试，最多 3 次启动 / 2 次换进程</td></tr>
@@ -221,13 +228,13 @@
     <details><summary>需要装 Python、CUDA、运行库吗？</summary><p>都不需要。安装包自带嵌入式 Python 3.12、全部二进制依赖和 4 个 AI 模型（约 1.1 GB），装完即可用。有 A 卡 / N 卡 / Intel 核显时自动走 DirectML 加速，没有就多核 CPU。</p></details>
     <details><summary>能批量处理一个班的照片吗？</summary><p>能。整个文件夹拖进左侧队列，自动逐张摆正、统一构图、按规则命名，最后打包 ZIP 导出。</p></details>
     <details><summary>导出体积能压到报名网站要求的 30K 以内吗？</summary><p>可以。右侧「输出文件大小限制」直接选 30K / 50K / 100K / 150K / 200K，程序自动压到限值内并尽量保住清晰度。</p></details>
-    <details><summary>支持 macOS 吗？</summary><p>支持 Apple Silicon 原生版，另有 Linux / Docker（CPU、NVIDIA CUDA、AMD ROCm）服务端形态，可作为局域网 Web 工作站或远程算力节点。</p></details>
+    <details><summary>三个平台都能用吗？</summary><p>Windows 装 exe 直接用；macOS 解压 .app 拖进「应用程序」（Apple Silicon 原生）；Linux 用 Docker 起服务端，浏览器访问 8765 端口，界面与桌面版一致，CPU / NVIDIA CUDA / AMD ROCm 三套镜像都有。</p></details>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p><b>IDPhoto Studio Pro 2.2.0</b> · Windows 10/11 64 位安装包约 1.2 GB · 一次安装永久使用</p>
+    <p><b>IDPhoto Studio Pro 1.0.0</b> · Windows 10/11 64 位安装包约 1.2 GB · 一次安装永久使用</p>
     <p>本页面发布的是可执行程序，不含源代码。© IDPhoto Studio</p>
   </div>
 </footer>
