@@ -1,4 +1,4 @@
-# IDPhoto Studio Pro 1.0 · 全离线证件照精修工作台
+# IDPhoto Studio Pro 1.0.1 · 全离线证件照精修工作台
 
 > 这个软件是给开影楼的老妈做的。她每天给客人修证件照、排相纸、抠图换底，一坐一整天，太累。所以做了这套能一键出片、能批量、全程离线的小工具，现在她店里天天在用。
 
@@ -6,19 +6,19 @@
 **全程本地离线运行**：不联网、不上传、不注册、不订阅。装完双击就能用。
 
 - 支持平台：Windows 10/11 64 位、macOS Apple Silicon、Linux（Docker / 裸机服务端）
-- 三个版本同号发布：**v1.0.0（首个正式版）**
-- 安装包大小：约 1.2 GB（内含 4 个 AI 模型与全部运行时，不需要预装 Python）
+- 三个版本同号发布：**v1.0.1**（[查看 v1.0.1 更新说明](更新说明_v1.0.1.md)）
+- 安装包大小：约 1.2 GB（内含全套离线 AI 模型与全部运行时，不需要预装 Python）
 - 授权形态：一次安装永久使用，无账号体系、无联网校验
 
 > 本仓库只提供**编译后的发布版程序**，不含源代码。程序内代码已做加壳与字节码保护，源码不对外提供。
 
-## 下载（三平台同版本 v1.0.0）
+## 下载（三平台同版本 v1.0.1）
 
 | 平台 | 文件 | 大小 | 适用 |
 | --- | --- | --- | --- |
-| Windows 10/11 64 位 | `IDPhotoStudioPro_v1.0_Setup_Win64.exe` | 约 1.19 GB | 双击安装，桌面/开始菜单快捷方式，自带 Python 与模型 |
-| macOS Apple Silicon | `IDPhotoStudioPro_v1.0_macOS_AppleSilicon.zip` | 约 1.1 GB | 解压得到 `.app`，拖进「应用程序」即可，M 系列芯片原生 |
-| Linux（服务端） | `IDPhotoStudioPro_v1.0_Web_Docker.tar.gz` | 约 1.0 GB | 解压后 `docker compose --profile cpu up -d --build`，CPU / NVIDIA / AMD ROCm 三套镜像 |
+| Windows 10/11 64 位 | `IDPhotoStudioPro_v1.0.1_Setup_Win64.exe` | 约 1.2 GB | 双击安装，桌面/开始菜单快捷方式，自带 Python 与模型 |
+| macOS Apple Silicon | `IDPhotoStudioPro_v1.0.1_macOS_AppleSilicon.zip` | 约 1.1 GB | 解压得到 `.app`，拖进「应用程序」即可，M 系列芯片原生 |
+| Linux（服务端） | `IDPhotoStudioPro_v1.0.1_Web_Docker.tar.gz` | 约 1.0 GB | 解压后 `docker compose --profile cpu up -d --build`，CPU / NVIDIA / AMD ROCm 三套镜像 |
 
 > Linux 版是浏览器访问的服务端形态：起容器后浏览器打开 `http://<主机IP>:8765`，可作为局域网 Web 工作站或远程算力节点，界面与桌面版完全一致。
 
@@ -49,8 +49,9 @@
 三段式工作流：左侧素材队列 / 中央对比画布 / 右侧精修控制台。支持滑动对比、左右并排、成品大图、构图参考线（双眼线 + 头顶线 + 居中线）、滚轮缩放拖拽、按住看原图。
 
 - 规格：一寸 / 大一寸 / 二寸 / 小二寸 / 签证照 / 社保卡等，也可自定义毫米尺寸与 DPI
-- 输出：JPEG / PNG，可限制文件大小（30K / 50K / 100K / 150K / 200K，考试报名最常卡这个）
-- 批量：整目录拖入，自动人脸摆正、统一构图、批量导出 ZIP
+- 框选人头：多人合影可一键点选目标人物或手动画框锁定人头，并自动同步给排版打印
+- 输出：JPEG / PNG，文件大小控制置顶常驻（不限 / 30K / 50K / 100K / 150K / 200K，支持上限/下限双控），支持 `Ctrl/Cmd+S` 快捷导出
+- 批量：整目录拖入，真多核并发（提速 4×~6×），自动人脸摆正、统一构图、批量导出 ZIP；发丝抠图缓存让调色换底秒出
 
 ![证件照精修 · 左右并排对比](截图/02b-证件照精修-左右并排.png)
 
@@ -108,7 +109,7 @@
 
 ## 四、安装与使用（Windows）
 
-1. 下载 `IDPhotoStudioPro_v1.0_Setup_Win64.exe`（约 1.2 GB）
+1. 下载 `IDPhotoStudioPro_v1.0.1_Setup_Win64.exe`（约 1.2 GB）
 2. 双击安装，**不需要管理员权限**，默认装到 `%LOCALAPPDATA%\IDPhotoStudioPro`
 3. 桌面与开始菜单会出现「证件照处理软件 Pro」，双击即用
 4. 首次启动会加载本地模型（10~20 秒），之后启动在 1 秒内
@@ -125,25 +126,25 @@
 
 ### macOS（Apple Silicon）
 
-1. 下载 `IDPhotoStudioPro_v1.0_macOS_AppleSilicon.zip`
+1. 下载 `IDPhotoStudioPro_v1.0.1_macOS_AppleSilicon.zip`
 2. 解压得到 `IDPhotoStudioPro.app`，拖进「应用程序」
 3. 首次打开若提示「来自身份不明的开发者」，右键 → 打开，或到「系统设置 → 隐私与安全性」点「仍要打开」
 
 ### Linux（Docker 服务端）
 
 ```bash
-tar xzf IDPhotoStudioPro_v1.0_Web_Docker.tar.gz
+tar xzf IDPhotoStudioPro_v1.0.1_Web_Docker.tar.gz
 cd deploy/docker
 docker compose --profile cpu up -d --build        # 多核 CPU
 docker compose --profile nvidia up -d --build     # NVIDIA（需 Container Toolkit）
 docker compose --profile amd up -d --build        # AMD（ROCm，需映射 /dev/kfd 与 /dev/dri）
 ```
 
-起好后浏览器访问 `http://<主机IP>:8765`，界面与桌面版一致。裸机（非容器）也可以直接：
+起好后浏览器访问 `http://<主机IP>:8765`，界面与桌面版一致。裸机（非容器，需 CPython 3.12）也可以直接：
 
 ```bash
 pip install -r deploy/docker/requirements.base.txt onnxruntime
-python run_server.py --host 0.0.0.0 --port 8765
+bash deploy/start_linux_server.sh
 ```
 
 ---
@@ -170,7 +171,8 @@ v1.0 已内置三段兜底，即使环回是坏的也能启动（自动改绑 `0
 
 ## 六、版本历史
 
-- **1.0.0（当前，首个正式版）** — 四工作区（精修 / 老照修复 / 排版打印 / 专业抠图）+ 5 套调色引擎 + AI 模型管理；启动链路三段兜底与自检脚本；三平台同号发布
+- **1.0.1（当前）** — [详细更新说明](更新说明_v1.0.1.md)：真多核并发批量输出（提速 4×~6×）、发丝抠图缓存秒出换色、合影「框选人头」与排版自动继承、排版「填满一页」与直接选规格、KB 大小上下限双控置顶、老照「人像轻修」护原色 + 512px DDColor-L 上色 + 多人脸超分 + 画笔撤销、修复高发顶切头 / 过曝发平 / macOS 另存为 / Windows 单实例复用
+- **1.0.0（首个正式版）** — [更新说明](更新说明_v1.0.md)：四工作区（精修 / 老照修复 / 排版打印 / 专业抠图）+ 5 套调色引擎 + AI 模型管理；启动链路三段兜底与自检脚本；三平台同号发布
 - 后续规划：批量命名模板、更多签证规格、局域网多机协同
 
 ---
